@@ -1,386 +1,505 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Invite & Earn Rewards</title>
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <!-- Font Awesome for icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
-  <style>
-/* ============================================= */
-/* GLOBAL THEME */
-/* ============================================= */
-:root {
-  --bg-main: #080c0a;
-  --bg-gradient: linear-gradient(135deg, #0b0f0c, #08120a);
-  --neon-green: #3cdd25;
-  --neon-lite: #2ae4a0;
-  --text-white: #f5f5f5;
-  --text-light: #bdbdbd;
-  --card-bg: #0f120f;
-  --card-glow: rgba(60, 221, 37, 0.18);
-  --border-soft: rgba(255, 255, 255, 0.08);
-}
-
-/* Global background */
-body {
-  background: var(--bg-gradient);
-  background-image:
-    radial-gradient(circle at 20% 30%, rgba(60,221,37,0.16), transparent 55%),
-    radial-gradient(circle at 80% 75%, rgba(42,228,160,0.14), transparent 60%),
-    var(--bg-gradient);
-  color: var(--text-white);
-  font-family: 'Poppins', sans-serif;
-}
-
-
-
-/* ============================================= */
-/* HERO SECTION */
-/* ============================================= */
-.hero-section {
-  min-height: 85vh;
-  align-items: center;
-  padding: 4rem 0;
-  position: relative;
-}
-
-.hero-headline {
-  font-size: 3rem;
-  font-weight: 800;
-  color: var(--neon-green);
-  text-shadow: 0 0 12px rgba(60, 221, 37, 0.7);
-}
-
-.hero-subheadline {
-  font-size: 1.2rem;
-  color: var(--text-light);
-  margin: 1rem 0 2rem;
-}
-
-/* Buttons */
-.btn-yellow {
-  background: linear-gradient(90deg, var(--neon-green), var(--neon-lite));
-  border: none;
-  padding: 0.9rem 1.6rem;
-  border-radius: 10px;
-  font-weight: 700;
-  color: #111;
-  cursor: pointer;
-  box-shadow: 0 0 20px var(--card-glow);
-  margin-right: 10px;
-  transition: 0.3s;
-}
-.btn-yellow:hover {
-  transform: scale(1.06);
-  box-shadow: 0 0 35px rgba(60, 221, 37, 0.9);
-}
-
-.btn-outline-yellow {
-  border: 2px solid var(--neon-green);
-  padding: 0.9rem 1.6rem;
-  border-radius: 10px;
-  font-weight: 700;
-  background: transparent;
-  color: var(--neon-green);
-  transition: 0.3s;
-}
-.btn-outline-yellow:hover {
-  background: var(--neon-green);
-  color: #111;
-  transform: scale(1.04);
-}
-
-
-
-/* ============================================= */
-/* HOW IT WORKS */
-/* ============================================= */
-.how-it-works {
-  padding: 3.5rem 2rem;
-  background: rgba(255,255,255,0.02);
-  border: 1px solid var(--border-soft);
-  backdrop-filter: blur(6px);
-}
-
-.how-it-works h2 {
-  color: var(--neon-green);
-  text-align: center;
-  margin-bottom: 2.5rem;
-}
-
-/* All Cards */
-.how-it-works .card {
-  background: var(--card-bg);
-  border: 1px solid var(--border-soft);
-  border-radius: 16px;
-  text-align: center;
-  color: var(--text-light);
-  transition: 0.3s;
-  box-shadow: 0 0 20px var(--card-glow);
-}
-.how-it-works .card i {
-  color: var(--neon-green);
-  font-size: 2.2rem;
-}
-.how-it-works .card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 0 32px rgba(60, 221, 37, 0.6);
-}
-
-
-
-/* ============================================= */
-/* DIGITAL PACKS SECTION */
-/* ============================================= */
-.products-section {
-  margin-top: 4rem;
-  padding: 3rem 1rem;
-}
-.products-section h2 {
-  text-align: center;
-  color: var(--neon-green);
-}
-.trust-msg {
-  text-align: center;
-  margin-bottom: 2rem;
-  color: var(--text-light);
-}
-
-/* Pack Cards */
-.products-section .card {
-  background: #0d100d;
-  color: var(--text-white);
-  border: 1px solid var(--border-soft);
-  border-radius: 16px;
-  overflow: hidden;
-  transition: 0.3s;
-  box-shadow: 0 0 25px var(--card-glow);
-}
-.products-section .card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 0 40px rgba(60, 221, 37, 0.8);
-}
-
-.products-section .price {
-  color: var(--neon-green);
-  font-weight: 700;
-  margin-bottom: 0.6rem;
-}
-
-/* Buy Button */
-.btn-buy {
-  width: 100%;
-  background: linear-gradient(90deg, var(--neon-green), var(--neon-lite));
-  border: 0;
-  padding: 0.8rem;
-  border-radius: 8px;
-  color: #111;
-  font-weight: 700;
-  margin-top: 0.6rem;
-  box-shadow: 0 0 18px var(--card-glow);
-  transition: 0.3s;
-}
-.btn-buy:hover {
-  transform: scale(1.05);
-  box-shadow: 0 0 35px rgba(60, 221, 37, 1);
-}
-
-
-
-/* ============================================= */
-/* DASHBOARD PREVIEW */
-/* ============================================= */
-.dashboard-preview-section {
-  padding: 4rem 1rem;
-  text-align: center;
-}
-.dashboard-preview-section h2 {
-  color: var(--neon-green);
-}
-.dashboard-mockup {
-  margin: 2.5rem auto;
-  max-width: 600px;
-  padding: 2rem;
-  background: #0d100d;
-  border-radius: 14px;
-  border: 1px solid var(--border-soft);
-  box-shadow: 0 0 30px var(--card-glow);
-}
-.dashboard-mockup div {
-  margin-bottom: 1.2rem;
-}
-.dashboard-mockup h6 {
-  color: var(--text-light);
-  font-weight: 600;
-}
-.dashboard-mockup span {
-  color: var(--neon-green);
-  font-weight: 700;
-  font-size: 1.1rem;
-}
-
-
-
-/* ============================================= */
-/* FOOTER */
-/* ============================================= */
-footer {
-  padding: 2rem 0;
-  background: rgba(255,255,255,0.02);
-  border-top: 1px solid var(--border-soft);
-}
-
-footer a {
-  color: var(--text-light);
-  margin-right: 1rem;
-  text-decoration: none;
-  transition: 0.3s;
-}
-footer a:hover {
-  color: var(--neon-green);
-}
-
-footer .trust-icons i {
-  font-size: 1.4rem;
-  margin-left: 1rem;
-  color: var(--neon-green);
-}
-
-
-/* ============================================= */
-/* RESPONSIVE */
-/* ============================================= */
-@media (max-width: 768px) {
-  .hero-headline {
-    font-size: 2.2rem;
-  }
-}
-
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invite Friends & Earn Rewards - Gamified Referral Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-  <!-- ====== Hero Section ====== -->
-  <section class="hero-section d-flex container-lg">
-    <div class="hero-content">
-      <h1 class="hero-headline">Invite Friends & Earn Rewards!</h1>
-      <p class="hero-subheadline">Safe, Secure & Instant Rewards. Buy Packs & Start Earning Today.</p>
-      <div>
-        <button class="btn-yellow">Sign Up Now</button>
-        <button class="btn-outline-yellow">Learn How It Works</button>
-      </div>
-    </div>
-  </section>
-
-<!-- ====== How It Works Section (Safe Wording) ====== -->
-<section class="how-it-works container-lg my-5 rounded-4">
-  <h2>How It Works</h2>
-  <div class="row g-4">
-    <div class="col-md-4">
-      <div class="card p-4">
-        <i class="fa-solid fa-user-plus"></i>
-        <h5 class="card-title mt-3 text-light">Step 1: Sign Up</h5>
-        <p class="card-text">Create your account securely using your phone number and password. Your account will be ready to explore digital packs.</p>
-      </div>
-    </div>
-    <div class="col-md-4">
-      <div class="card p-4">
-        <i class="fa-solid fa-cart-shopping"></i>
-        <h5 class="card-title mt-3 text-light">Step 2: Purchase a Pack</h5>
-        <p class="card-text">Buy a digital pack (PKR 350) via Easypaisa. Once purchased, your account will be activated for full access.</p>
-      </div>
-    </div>
-    <div class="col-md-4">
-      <div class="card p-4">
-        <i class="fa-solid fa-share-nodes"></i>
-        <h5 class="card-title mt-3 text-light">Step 3: Share & Earn</h5>
-        <p class="card-text">Invite friends to explore the packs. When they purchase, you receive reward points credited to your wallet for future use within the platform.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-  <!-- ====== Products / Packs Section ====== -->
-  <section class="products-section">
-    <h2>Our Digital Packs</h2>
-    <p class="trust-msg">100% Digital, Instant Activation, Secure Payment</p>
-    <div class="row g-4">
-      <div class="col-md-4">
-        <div class="card">
-          <img src="https://via.placeholder.com/400x200?text=Rich+Dad+Poor+Dad" class="card-img-top" alt="Rich Dad Poor Dad pack" />
-          <div class="card-body">
-            <h5 class="card-title">Rich Dad Poor Dad</h5>
-            <p class="price">350 PKR</p>
-            <button class="btn-buy">Buy Now</button>
-          </div>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-gift brand-icon"></i>
+                <span class="brand-text">RewardZone</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#dashboard">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link btn-login" href="#login">Login</a></li>
+                </ul>
+            </div>
         </div>
-      </div>
-      <div class="col-md-4">
-        <div class="card">
-          <img src="https://via.placeholder.com/400x200?text=Tum+Sitaare+Ho" class="card-img-top" alt="Tum Sitaare Ho pack" />
-          <div class="card-body">
-            <h5 class="card-title">Tum Sitaare Ho</h5>
-            <p class="price">350 PKR</p>
-            <button class="btn-buy">Buy Now</button>
-          </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="floating-elements">
+            <div class="floating-icon coin"><i class="fas fa-coins"></i></div>
+            <div class="floating-icon gift"><i class="fas fa-gift"></i></div>
+            <div class="floating-icon star"><i class="fas fa-star"></i></div>
+            <div class="floating-icon rocket"><i class="fas fa-rocket"></i></div>
+            <div class="floating-icon trophy"><i class="fas fa-trophy"></i></div>
         </div>
-      </div>
-      <div class="col-md-4">
-        <div class="card">
-          <img src="https://via.placeholder.com/400x200?text=7+Habits" class="card-img-top" alt="7 Habits pack" />
-          <div class="card-body">
-            <h5 class="card-title">7 Habits</h5>
-            <p class="price">350 PKR</p>
-            <button class="btn-buy">Buy Now</button>
-          </div>
+
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content">
+                    <div class="badge-pill">
+                        <i class="fas fa-shield-alt"></i> 100% Safe & Secure
+                    </div>
+                    <h1 class="hero-title">
+                        Invite Friends & <span class="gradient-text">Earn Rewards!</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Safe, Secure & Instant Rewards. Buy Packs & Start Earning Today.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#signup" class="btn btn-primary-custom btn-lg pulse-button">
+                            <i class="fas fa-rocket"></i> Sign Up Now
+                        </a>
+                        <a href="#how-it-works" class="btn btn-outline-custom btn-lg">
+                            <i class="fas fa-play-circle"></i> Learn How It Works
+                        </a>
+                    </div>
+                    <div class="trust-badges">
+                        <div class="trust-item">
+                            <i class="fas fa-users"></i>
+                            <span>10,000+ Users</span>
+                        </div>
+                        <div class="trust-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Instant Rewards</span>
+                        </div>
+                        <div class="trust-item">
+                            <i class="fas fa-lock"></i>
+                            <span>Secure Payments</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 hero-illustration">
+                    <div class="illustration-container">
+                        <img src="https://images.pexels.com/photos/3483098/pexels-photo-3483098.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Rewards Network" class="img-fluid hero-img">
+                        <div class="floating-reward reward-1">
+                            <i class="fas fa-coins"></i> +200 PKR
+                        </div>
+                        <div class="floating-reward reward-2">
+                            <i class="fas fa-trophy"></i> Level Up!
+                        </div>
+                        <div class="floating-reward reward-3">
+                            <i class="fas fa-star"></i> New Badge!
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ====== Referral Dashboard Preview ====== -->
-  <section class="dashboard-preview-section">
-    <h2>Your Rewards & Dashboard</h2>
-    <p>See how you earn with every referral.</p>
-    <div class="dashboard-mockup" role="region" aria-label="Referral dashboard preview">
-      <div>
-        <h6>Wallet Balance</h6>
-        <span>PKR 1,200</span>
-      </div>
-      <div>
-        <h6>Referral Link</h6>
-        <span>yourlink.com/invite</span>
-      </div>
-      <div>
-        <h6>Reward Points</h6>
-        <span>600 Points</span>
-      </div>
-    </div>
-  </section>
+    <section id="how-it-works" class="how-it-works-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-subtitle">Start earning in 3 simple steps</p>
+            </div>
 
-  <!-- ====== Footer Section ====== -->
-  <footer>
-    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
-      <div class="links mb-3 mb-md-0">
-        <a href="#">Terms & Conditions</a>
-        <a href="#">Privacy Policy</a>
-        <a href="#">Contact Info</a>
-      </div>
-      <div class="trust-icons">
-        <i class="fa-solid fa-shield-halved" title="Secure & Safe"></i>
-        <i class="fa-solid fa-user-check" title="Verified Users"></i>
-        <i class="fa-solid fa-bolt" title="Fast Rewards"></i>
-      </div>
-    </div>
-  </footer>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="step-card" data-step="1">
+                        <div class="step-icon-wrapper">
+                            <div class="step-number">1</div>
+                            <div class="step-icon">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                        </div>
+                        <h3 class="step-title">Sign Up</h3>
+                        <p class="step-description">
+                            Create your account using your phone number and password. Quick & easy registration!
+                        </p>
+                        <div class="step-illustration">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                    </div>
+                </div>
 
-  <!-- Bootstrap JS bundle -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+                <div class="col-md-4">
+                    <div class="step-card" data-step="2">
+                        <div class="step-icon-wrapper">
+                            <div class="step-number">2</div>
+                            <div class="step-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                        </div>
+                        <h3 class="step-title">Buy Pack</h3>
+                        <p class="step-description">
+                            Purchase a digital pack for just 350 PKR via Easypaisa to activate your account instantly.
+                        </p>
+                        <div class="step-illustration">
+                            <i class="fas fa-box-open"></i>
+                        </div>
+                        <div class="price-badge">350 PKR</div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="step-card" data-step="3">
+                        <div class="step-icon-wrapper">
+                            <div class="step-number">3</div>
+                            <div class="step-icon">
+                                <i class="fas fa-share-alt"></i>
+                            </div>
+                        </div>
+                        <h3 class="step-title">Invite & Earn</h3>
+                        <p class="step-description">
+                            Share your referral link and earn 200 PKR points when your friends purchase a pack!
+                        </p>
+                        <div class="step-illustration">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <div class="earn-badge">+200 PKR</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="connection-line"></div>
+        </div>
+    </section>
+
+    <section id="products" class="products-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Digital Packs</h2>
+                <p class="section-subtitle">100% Digital, Instant Activation, Secure Payment</p>
+                <div class="trust-message">
+                    <i class="fas fa-shield-check"></i>
+                    <span>All purchases are secure and instantly delivered</span>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-badge">Popular</div>
+                        <div class="product-image">
+                            <img src="https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Starter Pack">
+                            <div class="product-overlay">
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-title">Starter Pack</h3>
+                            <p class="product-description">Perfect for beginners. Get access to premium content and start earning immediately.</p>
+                            <div class="product-features">
+                                <div class="feature-item"><i class="fas fa-check"></i> Instant Activation</div>
+                                <div class="feature-item"><i class="fas fa-check"></i> Digital Delivery</div>
+                                <div class="feature-item"><i class="fas fa-check"></i> 24/7 Support</div>
+                            </div>
+                            <div class="product-footer">
+                                <div class="product-price">
+                                    <span class="price-amount">350</span>
+                                    <span class="price-currency">PKR</span>
+                                </div>
+                                <button class="btn btn-buy">
+                                    <i class="fas fa-shopping-bag"></i> Buy Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card featured">
+                        <div class="product-badge premium">Premium</div>
+                        <div class="product-image">
+                            <img src="https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Pro Pack">
+                            <div class="product-overlay">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-title">Pro Pack</h3>
+                            <p class="product-description">Advanced resources and exclusive bonuses. Maximize your earning potential today!</p>
+                            <div class="product-features">
+                                <div class="feature-item"><i class="fas fa-check"></i> Instant Activation</div>
+                                <div class="feature-item"><i class="fas fa-check"></i> Bonus Rewards</div>
+                                <div class="feature-item"><i class="fas fa-check"></i> Priority Support</div>
+                            </div>
+                            <div class="product-footer">
+                                <div class="product-price">
+                                    <span class="price-amount">350</span>
+                                    <span class="price-currency">PKR</span>
+                                </div>
+                                <button class="btn btn-buy">
+                                    <i class="fas fa-shopping-bag"></i> Buy Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-badge">New</div>
+                        <div class="product-image">
+                            <img src="https://images.pexels.com/photos/1181467/pexels-photo-1181467.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Elite Pack">
+                            <div class="product-overlay">
+                                <i class="fas fa-gem"></i>
+                            </div>
+                        </div>
+                        <div class="product-content">
+                            <h3 class="product-title">Elite Pack</h3>
+                            <p class="product-description">Ultimate package with everything you need. Join the elite earners community now!</p>
+                            <div class="product-features">
+                                <div class="feature-item"><i class="fas fa-check"></i> Instant Activation</div>
+                                <div class="feature-item"><i class="fas fa-check"></i> Exclusive Content</div>
+                                <div class="feature-item"><i class="fas fa-check"></i> VIP Support</div>
+                            </div>
+                            <div class="product-footer">
+                                <div class="product-price">
+                                    <span class="price-amount">350</span>
+                                    <span class="price-currency">PKR</span>
+                                </div>
+                                <button class="btn btn-buy">
+                                    <i class="fas fa-shopping-bag"></i> Buy Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="dashboard" class="dashboard-preview-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Your Gamified Dashboard</h2>
+                <p class="section-subtitle">Track your progress, rewards, and level up!</p>
+            </div>
+
+            <div class="dashboard-container">
+                <div class="row g-4">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="dashboard-card wallet-card">
+                            <div class="card-icon">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <div class="card-content">
+                                <p class="card-label">Wallet Balance</p>
+                                <h3 class="card-value">1,250 <span class="currency">PKR</span></h3>
+                            </div>
+                            <div class="card-sparkle"></div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="dashboard-card points-card">
+                            <div class="card-icon">
+                                <i class="fas fa-coins"></i>
+                            </div>
+                            <div class="card-content">
+                                <p class="card-label">Total Points</p>
+                                <h3 class="card-value">3,450 <span class="currency">PTS</span></h3>
+                            </div>
+                            <div class="card-sparkle"></div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="dashboard-card level-card">
+                            <div class="card-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="card-content">
+                                <p class="card-label">Your Level</p>
+                                <h3 class="card-value">Level 8</h3>
+                            </div>
+                            <div class="progress-bar-mini">
+                                <div class="progress-fill" style="width: 65%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6">
+                        <div class="dashboard-card referrals-card">
+                            <div class="card-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="card-content">
+                                <p class="card-label">Referrals</p>
+                                <h3 class="card-value">23</h3>
+                            </div>
+                            <div class="card-sparkle"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-lg-8">
+                        <div class="dashboard-panel progress-panel">
+                            <h4 class="panel-title">
+                                <i class="fas fa-chart-line"></i> Your Progress
+                            </h4>
+                            <div class="level-progress">
+                                <div class="level-info">
+                                    <span class="current-level">Level 8</span>
+                                    <span class="next-level">Level 9</span>
+                                </div>
+                                <div class="progress-bar-custom">
+                                    <div class="progress-fill-custom" style="width: 65%">
+                                        <span class="progress-text">650 / 1000 XP</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="achievements">
+                                <div class="achievement-item unlocked">
+                                    <i class="fas fa-star"></i>
+                                    <span>First Referral</span>
+                                </div>
+                                <div class="achievement-item unlocked">
+                                    <i class="fas fa-fire"></i>
+                                    <span>5 Day Streak</span>
+                                </div>
+                                <div class="achievement-item">
+                                    <i class="fas fa-crown"></i>
+                                    <span>Top Earner</span>
+                                </div>
+                                <div class="achievement-item">
+                                    <i class="fas fa-gem"></i>
+                                    <span>50 Referrals</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="dashboard-panel badges-panel">
+                            <h4 class="panel-title">
+                                <i class="fas fa-award"></i> Your Badges
+                            </h4>
+                            <div class="badges-grid">
+                                <div class="badge-item earned">
+                                    <div class="badge-icon">
+                                        <i class="fas fa-medal"></i>
+                                    </div>
+                                    <span>Starter</span>
+                                </div>
+                                <div class="badge-item earned">
+                                    <div class="badge-icon">
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <span>Sharer</span>
+                                </div>
+                                <div class="badge-item earned">
+                                    <div class="badge-icon">
+                                        <i class="fas fa-fire"></i>
+                                    </div>
+                                    <span>On Fire</span>
+                                </div>
+                                <div class="badge-item locked">
+                                    <div class="badge-icon">
+                                        <i class="fas fa-lock"></i>
+                                    </div>
+                                    <span>Master</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-panel referral-panel mt-3">
+                            <h4 class="panel-title">
+                                <i class="fas fa-link"></i> Your Referral Link
+                            </h4>
+                            <div class="referral-link-box">
+                                <input type="text" class="referral-input" value="rewardzone.com/ref/ABC123" readonly>
+                                <button class="btn-copy" onclick="copyReferralLink()">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <div class="cta-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h2 class="cta-title">Ready to Start Earning?</h2>
+                <p class="cta-subtitle">Join thousands of users already earning rewards</p>
+                <a href="#signup" class="btn btn-cta-large pulse-button">
+                    <i class="fas fa-user-plus"></i> Create Free Account
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="footer-brand">
+                        <i class="fas fa-gift"></i>
+                        <span>RewardZone</span>
+                    </div>
+                    <p class="footer-description">
+                        The most trusted gamified referral platform. Earn rewards by sharing with friends.
+                    </p>
+                    <div class="security-badges">
+                        <div class="security-badge">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Secure</span>
+                        </div>
+                        <div class="security-badge">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Verified</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-heading">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#dashboard">Dashboard</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="footer-heading">Legal</h5>
+                    <ul class="footer-links">
+                        <li><a href="#terms">Terms & Conditions</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#refund">Refund Policy</a></li>
+                        <li><a href="#disclaimer">Disclaimer</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="footer-heading">Contact Us</h5>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-envelope"></i> support@rewardzone.com</li>
+                        <li><i class="fas fa-phone"></i> +92 300 1234567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Karachi, Pakistan</li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 RewardZone. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="notification-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
